@@ -1,19 +1,16 @@
 import { db } from '../../../config/firebaseConfig';
 
-// Creates a document, returns the created data with ID
 export const createDocument = async <T>(
 	collectionName: string,
 	data: T
 ): Promise<T & { id: string }> => {
 	const docRef = await db.collection(collectionName).add(data as any);
-
 	return {
 		...(data as T),
 		id: docRef.id,
 	};
 };
 
-// Gets all documents in a collection
 export const getAllDocuments = async <T>(
 	collectionName: string
 ): Promise<T[]> => {
@@ -25,7 +22,6 @@ export const getAllDocuments = async <T>(
 	})) as T[];
 };
 
-// Gets a document by ID, returns null if not found
 export const getDocumentById = async <T>(
 	collectionName: string,
 	id: string
@@ -42,7 +38,6 @@ export const getDocumentById = async <T>(
 	} as T;
 };
 
-// Updates a document, returns updated data
 export const updateDocument = async <T>(
 	collectionName: string,
 	id: string,
@@ -58,7 +53,6 @@ export const updateDocument = async <T>(
 	} as T;
 };
 
-// Deletes a document
 export const deleteDocument = async (
 	collectionName: string,
 	id: string
